@@ -8,10 +8,10 @@
 <script src="app.js" defer></script>
 <style>
 .axl{stroke:var(--line-strong);stroke-width:1.5}.grid{stroke:var(--line);stroke-dasharray:3 4}
-.axt{fill:var(--ink-faint);font-family:var(--mono);font-size:12px}
-.dot{fill:var(--clay)}.dot.big{fill:var(--clay);stroke:var(--clay-wash);stroke-width:4}
-.lbl{fill:var(--ink);font-family:var(--sans);font-size:13px;font-weight:600}
-.sub2{fill:var(--ink-faint);font-family:var(--mono);font-size:11px}
+.axt{fill:var(--clay);font-family:var(--mono);font-size:11px;letter-spacing:.08em}
+.pt{fill:var(--surface);stroke:var(--clay);stroke-width:3}.pt.big{fill:var(--clay);stroke:var(--clay-wash);stroke-width:4}
+.lbl{fill:var(--ink);font-family:var(--sans);font-size:13px;font-weight:700}
+.sub2{fill:var(--ink-faint);font-family:var(--mono);font-size:11px}.sub2.inv{fill:var(--surface)}
 </style>
 </head>
 <body>
@@ -66,8 +66,8 @@
         <td>Fastest</td>
         <td class="num">200K tokens</td>
       </tr>
-      <tr>
-        <td><strong>Claude Sonnet 5</strong></td>
+      <tr class="rec">
+        <td><strong>Claude Sonnet 5</strong><span class="pick">PICK</span></td>
         <td>Most everyday coding, writing &amp; agentic work</td>
         <td class="num accent">$2 / $10 → $3 / $15 (Sep 1, 2026)</td>
         <td>Fast</td>
@@ -105,14 +105,20 @@
 <section><div class="wrap">
   <h2><span class="num">03</span>Why the heavier models cost more</h2>
   <div class="chartwrap">
-    <svg viewBox="0 0 720 360" role="img" aria-label="Price versus capability for the four Claude models: Haiku cheapest, then Sonnet, Opus, Fable most capable and most expensive.">
+    <svg viewBox="0 0 720 360" role="img" aria-label="Price versus capability for the four Claude models: a rising curve from Haiku (cheapest, least capable) up to Fable (most capable, most expensive).">
+      <defs>
+        <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--clay);stop-opacity:.20"/><stop offset="1" style="stop-color:var(--clay);stop-opacity:0"/></linearGradient>
+        <linearGradient id="lineStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--clay-soft)"/><stop offset="1" style="stop-color:var(--clay)"/></linearGradient>
+      </defs>
       <line class="axl" x1="70" y1="315" x2="690" y2="315"/><line class="axl" x1="70" y1="40" x2="70" y2="315"/>
-      <text class="axt" x="78" y="34">capability →</text><text class="axt" x="600" y="338">cost per token →</text>
-      <line class="grid" x1="70" y1="240" x2="690" y2="240"/><line class="grid" x1="70" y1="165" x2="690" y2="165"/><line class="grid" x1="70" y1="90" x2="690" y2="90"/>
-      <circle class="dot" cx="150" cy="285" r="9"/><text class="lbl" x="150" y="270" text-anchor="middle">Haiku 4.5</text><text class="sub2" x="150" y="304" text-anchor="middle">$1 / $5</text>
-      <circle class="dot" cx="320" cy="205" r="9"/><text class="lbl" x="320" y="190" text-anchor="middle">Sonnet 5</text><text class="sub2" x="320" y="224" text-anchor="middle">$2 / $10</text>
-      <circle class="dot" cx="480" cy="135" r="9"/><text class="lbl" x="480" y="120" text-anchor="middle">Opus 4.8</text><text class="sub2" x="480" y="154" text-anchor="middle">$5 / $25</text>
-      <circle class="dot big" cx="620" cy="72" r="11"/><text class="lbl" x="620" y="56" text-anchor="middle">Fable 5</text><text class="sub2" x="620" y="92" text-anchor="middle">$10 / $50</text>
+      <text class="axt" x="78" y="34">MORE CAPABLE ↑</text><text class="axt" x="688" y="340" text-anchor="end">COSTS MORE →</text>
+      <line class="grid" x1="70" y1="245" x2="690" y2="245"/><line class="grid" x1="70" y1="170" x2="690" y2="170"/><line class="grid" x1="70" y1="95" x2="690" y2="95"/>
+      <path d="M150 285 C 250 250, 250 235, 320 205 S 430 165, 480 130 S 570 96, 620 68 L 620 315 L 150 315 Z" fill="url(#areaFill)"/>
+      <path d="M150 285 C 250 250, 250 235, 320 205 S 430 165, 480 130 S 570 96, 620 68" fill="none" stroke="url(#lineStroke)" stroke-width="3" stroke-linecap="round"/>
+      <circle class="pt" cx="150" cy="285" r="7"/><text class="lbl" x="150" y="267" text-anchor="middle">Haiku 4.5</text><text class="sub2" x="150" y="306" text-anchor="middle">$1 / $5</text>
+      <circle class="pt" cx="320" cy="205" r="9"/><text class="lbl" x="320" y="186" text-anchor="middle">Sonnet 5</text><text class="sub2" x="320" y="226" text-anchor="middle">$2 / $10</text>
+      <circle class="pt" cx="480" cy="130" r="11"/><text class="lbl" x="480" y="110" text-anchor="middle">Opus 4.8</text><text class="sub2" x="480" y="151" text-anchor="middle">$5 / $25</text>
+      <circle class="pt big" cx="620" cy="68" r="13"/><text class="lbl" x="620" y="46" text-anchor="middle">Fable 5</text><text class="sub2" x="620" y="102" text-anchor="middle">$10 / $50</text>
     </svg>
     <div class="cap">Prices are per million tokens (input / output), as of July 2026. Sonnet 5's intro pricing rises to $3 / $15 on Sep 1, 2026.</div>
   </div>
