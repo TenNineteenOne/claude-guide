@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AI landscape — Claude, Zero to Expert</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Claude&nbsp;·&nbsp;<b>Zero to Expert</b></a>
+    <div class="topbar-right">
+      <span class="crumb">Chapter 1 of 8</span>
+      <button class="toggle" id="themeBtn" aria-label="Toggle light/dark theme">
+        <svg id="tIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        <span id="tLabel">Light</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="chaphead">
+  <div class="wrap"><div class="bignum">01</div>
+    <div class="kicker">Chapter 1</div>
+    <h1>The AI landscape</h1>
+    <p class="sub">Who makes Claude, what it's for, and how it stacks up against ChatGPT and Gemini.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2><span class="num">01</span>What's an "AI assistant," anyway?</h2>
+  <p>An AI assistant (sometimes called a chatbot) is a computer program you talk to in plain English — you type (or speak) a question or task, and it writes back a response. Under the hood it's a large language model: a system trained on huge amounts of text that learned to predict and generate reasonable-sounding, useful language. You can ask it to explain something, draft or edit writing, answer questions, write code, or work through a multi-step task with you.</p>
+  <p>Several companies build their own version of this. The three most widely used today are <strong>Claude</strong>, <strong>ChatGPT</strong>, and <strong>Gemini</strong> — different products, from different companies, trained differently, but solving the same basic problem.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">02</span>The three big ones</h2>
+  <div class="triple">
+    <div class="mcard featured">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 L4 12 L8 21 M16 3 L20 12 L16 21"/></svg></span>
+      <span class="tag">Anthropic</span>
+      <h4>Claude</h4>
+      <div class="role">chat · desktop app · terminal · API</div>
+      <p>Made by Anthropic, an AI safety-focused company founded in 2021. Anthropic publishes its safety principles publicly and has leaned hard into agentic tools — Claude Code for developers and Claude Cowork for everyone else — on top of the core chat product.</p>
+      <span class="ex">e.g. claude.ai, the Claude desktop app</span>
+    </div>
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3 a9 9 0 0 1 0 18 a4.5 9 0 0 1 0 -18 a4.5 9 0 0 0 0 18"/></svg></span>
+      <span class="tag">OpenAI</span>
+      <h4>ChatGPT</h4>
+      <div class="role">chat · voice · image · browsing</div>
+      <p>Made by OpenAI, founded in 2015, the company whose 2022 ChatGPT launch kicked off the current wave of consumer AI. ChatGPT is broad and multimodal — text, image generation, voice conversation, and web browsing all built in, with the largest user base of the three.</p>
+      <span class="ex">e.g. chatgpt.com, the ChatGPT app</span>
+    </div>
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L14.2 9.8 L21 12 L14.2 14.2 L12 21 L9.8 14.2 L3 12 L9.8 9.8 Z"/></svg></span>
+      <span class="tag">Google</span>
+      <h4>Gemini</h4>
+      <div class="role">chat · Search · Workspace · Android</div>
+      <p>Made by Google, woven tightly into products you may already use daily — Search, Gmail, Docs, Android, Chrome. Rather than being a separate destination, Gemini shows up as a layer across Google's existing ecosystem, with strong access to current web information.</p>
+      <span class="ex">e.g. gemini.google.com, Gemini in Gmail/Docs</span>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">03</span>How they're generally seen to differ</h2>
+  <p class="muted">These are reputational leanings from independent comparisons, not lab benchmarks — and they shift with every release. Treat this as "which way each one tilts," not a scoreboard.</p>
+  <div class="tiles">
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">Claude</div>
+      <div class="td">Often cited as strong for writing quality, long documents, careful reasoning, and coding — Claude Code is widely used in developer workflows.</div>
+    </div>
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">ChatGPT</div>
+      <div class="td">Often cited as strongest for creative and visual tasks — image generation, voice conversation — plus the broadest feature set and ecosystem.</div>
+    </div>
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">Gemini</div>
+      <div class="td">Often cited as strongest for up-to-date web research (Google Search integration) and for people already living in Gmail, Docs, and Android.</div>
+    </div>
+  </div>
+  <div class="callout">
+    <span class="k"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16.3" r="0.6" fill="currentColor" stroke="none"/></svg> The honest headline</span>
+    <p>Several independent 2026 comparisons describe the gap between all three at the frontier as "the smallest it has ever been." All three vendors ship new model versions frequently — sometimes more than once a quarter — so any specific "best at X" claim is a snapshot, not a permanent ranking. What actually decides it now is price, context window, ecosystem fit, and the specific task in front of you, not raw capability.</p>
+  </div>
+
+  <div class="pullquote"><p>The gap between Claude, ChatGPT, and Gemini at the frontier is the smallest it has ever been.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="rule"><i></i></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">04</span>Why people pick Claude</h2>
+  <ul class="blist">
+    <li><strong>Writing and reasoning quality.</strong> People who want careful, well-structured writing and reasoning on longer or more complex tasks tend to gravitate here.</li>
+    <li><strong>Coding-first agentic tools.</strong> Claude Code has become a widely cited default in developer workflows for multi-step, codebase-aware work.</li>
+    <li><strong>Safety posture.</strong> Anthropic publishes its safety principles and scaling policy publicly, which matters to people who care about the vendor's approach, not just the output.</li>
+    <li><em>Where reviewers point elsewhere:</em> for the most current web-grounded answers, or for image/voice-first creative work, people often reach for Gemini or ChatGPT instead.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">05</span>Don't fixate on version numbers</h2>
+  <div class="callout verify">
+    <span class="k">Facts that move fast — as of July 2026</span>
+    <p>All three companies ship new model versions on a rolling basis, sometimes monthly. Whatever exact model name or version you see today — in Claude, ChatGPT, or Gemini — will likely be superseded within months. This guide focuses on what each product is <em>for</em> and how to think about choosing between them, rather than memorizing a version number that will be out of date by the time you read it. (Chapter 4 covers Claude's current model lineup in more detail, still labeled "as of July 2026.")</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">06</span>Next: where you actually use Claude</h2>
+  <p>Claude itself shows up in a few different places — a plain chat window, a desktop app, an agentic tool for non-developers, and a terminal tool for developers. They're not all the same thing, and knowing which is which will save you time. That's next.</p>
+</div></section>
+
+<section><div class="wrap">
+  <nav class="chapnav">
+    <a class="prev" href="index.html"><span class="dir">← Home</span><span class="t">Course home</span></a>
+    <a class="next" href="02-surfaces.html"><span class="dir">Next →</span><span class="t">Where you use Claude</span></a>
+  </nav>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p><strong>Sources (accessed July 2026):</strong> <a href="https://www.anthropic.com/product/claude-cowork">anthropic.com/product/claude-cowork</a>, <a href="https://claude.com/product/claude-code">claude.com/product/claude-code</a>, <a href="https://openai.com/index/introducing-gpt-5-5/">openai.com — Introducing GPT-5.5</a>, <a href="https://openai.com/index/previewing-gpt-5-6-sol/">openai.com — Previewing GPT-5.6 Sol</a>, <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-june-2026/">blog.google — AI updates, June 2026</a>. Prices, plans, and limits change — check the live pages for current details.</p>
+</div></footer>
+</body>
+</html>

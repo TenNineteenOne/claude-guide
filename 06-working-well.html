@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Working well — Claude, Zero to Expert</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Claude&nbsp;·&nbsp;<b>Zero to Expert</b></a>
+    <div class="topbar-right">
+      <span class="crumb">Chapter 6 of 8</span>
+      <button class="toggle" id="themeBtn" aria-label="Toggle light/dark theme">
+        <svg id="tIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        <span id="tLabel">Light</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="chaphead">
+  <div class="wrap"><div class="bignum">06</div>
+    <div class="kicker">Chapter 6</div>
+    <h1>Working well</h1>
+    <p class="sub">The habits that separate casual users from power users.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2><span class="num">01</span>The context window</h2>
+  <p>Every chat has one shared budget: your messages, Claude's replies, any files you attach, and the results of any tools it uses (searches, file reads, and so on) all sit in the same pool. That pool is called the <strong>context window</strong>, and it's measured in tokens — small chunks of text, roughly ¾ of a word each. Claude can only "see" what fits inside it.</p>
+  <div class="pre">
+[ system prompt ][ your messages ][ Claude's replies ][ files ][ tool results ]
+                        \_______________ all share one context window ________/
+  </div>
+  <ul class="blist">
+    <li><strong>Nothing is free.</strong> A long PDF, a big spreadsheet, or a wall of search results all eat into the same budget as your actual conversation.</li>
+    <li><strong>It carries forward.</strong> Each new message you send gets added to everything before it — the whole history goes back in as input, every single turn.</li>
+    <li><strong>"Context rot."</strong> Anthropic's own term: as a conversation fills up, accuracy and focus can degrade even before you hit the hard limit — a bigger window isn't automatically a better answer.</li>
+  </ul>
+  <div class="bars">
+    <div class="bar"><span class="bl">Haiku 4.5</span><span class="bt"><span class="bf" style="width:20%"></span></span><span class="bv">200K tokens</span></div>
+    <div class="bar"><span class="bl">Sonnet 5</span><span class="bt"><span class="bf" style="width:100%"></span></span><span class="bv">1M tokens</span></div>
+    <div class="bar"><span class="bl">Opus 4.8</span><span class="bt"><span class="bf" style="width:100%"></span></span><span class="bv">1M tokens</span></div>
+    <div class="bar"><span class="bl">Fable 5</span><span class="bt"><span class="bf" style="width:100%"></span></span><span class="bv">1M tokens</span></div>
+  </div>
+  <div class="callout verify">
+    <span class="k"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg> Rough sizes — as of July 2026</span>
+    <p>On the API and in Claude Code, <strong>Sonnet 5, Opus 4.8, and Fable 5</strong> all support up to <strong>1,000,000 tokens</strong> of context; <strong>Haiku 4.5</strong> supports <strong>200,000</strong>. In Claude chat (claude.ai) on a paid plan it's a little more layered: Sonnet 5 gets the full 1M there too, but Opus 4.8 is capped at 500K in chat specifically, and older/other models sit at 200K. If this matters for what you're doing, check the model picker in your own account — it's the one place that reflects your exact plan.</p>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="rule"><i></i></div></div>
+
+<section><div class="wrap">
+  <h2><span class="num">02</span>Conversation hygiene</h2>
+  <p>Long conversations get slower and pricier as they grow — not because Claude gets confused, but because every new message has to reprocess the <em>entire</em> history that came before it. A short reply late in a long chat can quietly cost as much as a full page of writing did earlier on.</p>
+  <div class="flow">
+    <div class="step"><span class="lab">Rule of thumb</span><p>New, unrelated task → new chat. Don't keep piling onto one thread as your work shifts.</p></div>
+    <div class="conn">↓</div>
+    <div class="step"><span class="lab">Same task, running long</span><p>Let it summarize instead of wiping — you keep continuity without re-reading everything raw.</p></div>
+    <div class="conn">↓</div>
+    <div class="step"><span class="lab">Watch for the symptom</span><p>Claude forgetting earlier instructions or getting sloppy in a long thread is the signal to reset.</p></div>
+  </div>
+  <h3>In Claude Code: <code>/clear</code> vs <code>/compact</code></h3>
+  <table class="tbl">
+    <thead><tr><th>Command</th><th>What it does</th><th>Use it when</th></tr></thead>
+    <tbody>
+      <tr><td class="accent"><code>/clear</code></td><td>Wipes the conversation entirely — a genuinely fresh start</td><td>You're switching to a completely different, unrelated task</td></tr>
+      <tr><td class="accent"><code>/compact</code></td><td>Summarizes the older parts of the conversation and keeps going, freeing up room</td><td>Same task is still ongoing but the thread has run long</td></tr>
+    </tbody>
+  </table>
+  <ul class="blist sm">
+    <li><strong>Auto-compact exists.</strong> Claude Code triggers compaction on its own as a session nears its limit, so you don't strictly have to manage this by hand.</li>
+    <li><strong>You can steer it.</strong> Run <code>/compact</code> with instructions — e.g. <code>/compact focus on code changes</code> — or set a default in your project's CLAUDE.md.</li>
+    <li><strong>Claude chat does this too.</strong> On paid plans with code execution on, long claude.ai conversations get summarized automatically as they approach the limit, so they can keep going "indefinitely" in most cases.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">03</span>Voice and dictation</h2>
+  <p>Typing is slower than talking, and most people naturally give richer, more detailed context out loud than they do when composing a tidy typed prompt — you tend to self-edit and compress while typing. Speaking your context to Claude, then letting it sort out the mess, can be a faster way to hand over a big "brain dump."</p>
+  <div class="tiles">
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">Free to try first</div>
+      <div class="td">Your OS already has built-in dictation (macOS Dictation, Windows Voice Typing) — a zero-cost way to test whether talking-to-Claude fits your workflow before paying for anything.</div>
+    </div>
+    <div class="tile no">
+      <span class="mk">✕</span>
+      <div class="ti">What built-in dictation lacks</div>
+      <div class="td">Raw transcription only — filler words, self-corrections, and run-ons generally come through as spoken, needing manual cleanup afterward.</div>
+    </div>
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">Wispr Flow (paid, third party)</div>
+      <div class="td">Adds an AI cleanup layer on top of dictation — strips filler words, applies punctuation, and works across apps including Claude. Named here because it comes up often; not an Anthropic product.</div>
+    </div>
+  </div>
+  <div class="callout verify">
+    <span class="k"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5"/><path d="M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg> Vendor claims — treat as marketing, not fact</span>
+    <p>Wispr Flow's own site claims a 90% "zero-edit rate" and dictation "4x faster than typing," and reports pricing around $15/month with a free trial. These are the vendor's own self-reported numbers, not independently verified — worth trying the free built-in dictation first, and checking wisprflow.ai directly for current pricing before paying for anything.</p>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="rule"><i></i></div></div>
+
+<section><div class="wrap">
+  <h2><span class="num">04</span>Sub-agents</h2>
+  <p>A sub-agent is a separate Claude instance with its <strong>own independent context window</strong>, spun up by your main conversation to handle one side task. It does the messy work — searching, reading files, fetching pages — off in its own space, then reports back just a summary. None of that raw noise touches your main chat.</p>
+  <div class="steps">
+    <div class="steprow"><div class="n">1</div><div><div class="b">Keeps your main chat clean</div><p>The verbose exploration happens in the sub-agent's own context, not yours — so your conversation stays focused and doesn't fill up with search results you'll never reference again.</p></div></div>
+    <div class="steprow"><div class="n">2</div><div><div class="b">Parallelism</div><p>Claude Code can run several sub-agents at once on independent read-only work — much faster than doing it all one step at a time in a single thread.</p></div></div>
+    <div class="steprow"><div class="n">3</div><div><div class="b">Specialization</div><p>A sub-agent can get its own focused instructions, a restricted toolset, and even its own (often cheaper) model for simple lookup work.</p></div></div>
+  </div>
+  <h3>A concrete example</h3>
+  <p>Say you ask Claude Code: <em>"Find every place this codebase calls the old <code>sendEmail()</code> function and tell me if any need updating."</em></p>
+  <ul class="blist">
+    <li><strong>Without a sub-agent:</strong> Claude greps the whole repo and reads every matching file in full — and all of that raw file content sits in your main conversation forever, even though you only cared about the final list.</li>
+    <li><strong>With a sub-agent:</strong> Claude delegates the search-and-read work to a sub-agent. It does all the digging in its own context, then reports back: "12 call sites found; 3 need updating (files X, Y, Z); 9 already compatible." Only that summary lands in your chat.</li>
+  </ul>
+  <div class="callout">
+    <span class="k"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v6"/><path d="M12 13l-5.5 4.5"/><path d="M12 13l5.5 4.5"/></svg> A nice touch</span>
+    <p>This very guide was researched and drafted with the help of Claude sub-agents — one per chapter, working in parallel, each returning finished material rather than flooding a single conversation with every source page it read along the way.</p>
+  </div>
+  <div class="pullquote"><p>A sub-agent does the messy work off in its own space, then reports back just a summary.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">05</span>Next: giving Claude a memory</h2>
+  <p>Everything so far treats each conversation as its own island — which is exactly right, until you want Claude to remember things about your life, your projects, or your decisions <em>across</em> sessions. That's what the Compendium is for. Next.</p>
+</div></section>
+
+<section><div class="wrap">
+  <nav class="chapnav">
+    <a class="prev" href="05-prompting.html"><span class="dir">← Previous</span><span class="t">Talking to Claude well</span></a>
+    <a class="next" href="07-extending.html"><span class="dir">Next →</span><span class="t">Extending Claude</span></a>
+  </nav>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p><strong>Sources (accessed July 2026):</strong> <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">platform.claude.com — Context windows</a>, <a href="https://platform.claude.com/docs/en/about-claude/models/overview">platform.claude.com — Models overview</a>, <a href="https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans">support.claude.com — Context window on paid plans</a>, <a href="https://code.claude.com/docs/en/costs">code.claude.com — Manage costs effectively</a>, <a href="https://code.claude.com/docs/en/sub-agents">code.claude.com — Create custom subagents</a>, <a href="https://wisprflow.ai/">wisprflow.ai</a>. Prices, plans, and limits change — check the live pages for current details.</p>
+</div></footer>
+</body>
+</html>

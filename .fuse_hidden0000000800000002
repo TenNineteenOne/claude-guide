@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where you use Claude — Claude, Zero to Expert</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Claude&nbsp;·&nbsp;<b>Zero to Expert</b></a>
+    <div class="topbar-right">
+      <span class="crumb">Chapter 2 of 8</span>
+      <button class="toggle" id="themeBtn" aria-label="Toggle light/dark theme">
+        <svg id="tIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        <span id="tLabel">Light</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="chaphead">
+  <div class="wrap">
+    <div class="kicker">Chapter 2</div>
+    <h1>Where you use Claude</h1>
+    <p class="sub">The same Claude shows up in a few different places — here's what each is for.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2><span class="num">01</span>Four surfaces, one Claude</h2>
+  <p>"Claude" isn't one app — it's a model that shows up in several different tools, each built for a different kind of work. The biggest thing that changes between them isn't intelligence, it's <strong>what Claude can reach</strong>: just the conversation in front of it, or your actual files and apps.</p>
+  <div class="pre">
+Claude chat (browser)        — talk only, no local files
+      │
+      ▼
+Claude Desktop app           — adds connectors; the bridge to your machine
+      │
+      ├── Cowork tab         — agentic file/knowledge work (non-developers)
+      └── Code tab / terminal — agentic coding work (developers)
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">02</span>The four surfaces, compared</h2>
+  <div class="tiles">
+    <div class="tile no">
+      <span class="mk">✕</span>
+      <div class="ti">Claude chat</div>
+      <div class="td">In your browser at claude.ai. Quick Q&amp;A, drafting, brainstorming. No standing access to your computer — you upload files by hand into a chat or a Project.</div>
+    </div>
+    <div class="tile no">
+      <span class="mk">✕</span>
+      <div class="ti">Claude Desktop app</div>
+      <div class="td">A native app for Mac/Windows/Linux. Same chat as the browser, plus MCP connectors to local tools and services. On its own, still no automatic file access — but it's the required bridge for Cowork and computer use.</div>
+    </div>
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">Claude Cowork</div>
+      <div class="td">Lives in the desktop app (research preview). Reads and writes local files in folders you grant, uses connectors and skills, and can run scheduled tasks. Built for non-developers doing document/research/file work.</div>
+    </div>
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">Claude Code</div>
+      <div class="td">Runs in your terminal (also VS Code, JetBrains, web, Slack). Reads and edits your codebase directly, runs commands, handles git. Built for developers.</div>
+    </div>
+  </div>
+  <p class="muted" style="font-size:14.5px">✓ = can see and change files on your computer directly. ✕ = conversation only, unless you manually upload something.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">03</span>Claude chat — the front door</h2>
+  <ul class="blist">
+    <li><strong>What it's for:</strong> fast questions, writing, editing, brainstorming, learning something new.</li>
+    <li><strong>What it can't do:</strong> see anything on your computer unless you drag a file into the message box, or add it to a Project's knowledge base.</li>
+    <li><strong>Where to find it:</strong> claude.ai in any browser, or the mobile apps — same account, same history.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">04</span>The desktop app — the bridge</h2>
+  <ul class="blist">
+    <li><strong>What it adds over the browser:</strong> connectors (MCP) to local tools and services, and it's the piece that has to be open and running for Cowork to reach your files, your browser, or "computer use" — even though the Cowork task itself may run remotely on Anthropic's servers.</li>
+    <li><strong>Still just chat on its own.</strong> Installing the desktop app doesn't hand Claude your files automatically — it's what makes the connection <em>possible</em> once you grant it.</li>
+    <li><strong>Where to find it:</strong> download at claude.com/download, for macOS, Windows, or Linux (beta).</li>
+  </ul>
+  <div class="callout">
+    <span class="k">Why this matters</span>
+    <p>If you only ever use the browser, Claude never touches your local files. The desktop app is the on-ramp for everything in the next two sections.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">05</span>Claude Cowork — for non-developers, working with files</h2>
+  <ul class="blist">
+    <li><strong>Who it's for:</strong> people whose work is document- and file-heavy but not technical — research, analysis, operations, finance, document prep.</li>
+    <li><strong>What it does:</strong> reads and writes files in folders you grant access to, uses connectors and skills, can break work into sub-agents that run in parallel, and can run on a schedule.</li>
+    <li><strong>Status as of July 2026:</strong> a research preview, generally available on paid plans (Pro, Max, Team, Enterprise) through the desktop app, with web/mobile access rolling out in beta. Not on the free tier.</li>
+    <li><strong>Two permission modes:</strong> "ask before acting" (approve each step) or "act without asking" (runs through steps on its own) — either way, it always asks before permanently deleting a file.</li>
+  </ul>
+  <div class="callout verify">
+    <span class="k">Changes fast — verify</span>
+    <p>Cowork's rollout (which plans, which surfaces) is actively expanding. Check <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener">Anthropic's Cowork help article</a> for current availability.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">06</span>Claude Code — for developers, working with code</h2>
+  <p>Claude Code is the same underlying idea as Cowork — natural language in, multi-step action out — but built for a codebase instead of a document folder. It lives in your terminal, reads your project directly, proposes edits, and asks before it applies them.</p>
+
+  <div class="term">
+    <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="ttl">— zsh — claude</span></div>
+    <pre><span class="d">~/projects/my-website $</span> <span class="u">claude</span>
+<span class="c">✳ Claude Code</span>
+<span class="d">Sonnet 5 · cwd: ~/projects/my-website</span>
+<span class="d">Manual mode · Shift+Tab to cycle modes</span>
+
+<span class="d">&gt;</span> <span class="u">add a dark-mode toggle to index.html</span>
+<span class="c">I'll take a look at your project structure first.</span>
+<span class="d">⏺ Read  index.html</span>
+<span class="d">⏺ Read  styles.css</span>
+<span class="c">I'll add a toggle button, a data-theme attribute, and a small</span>
+<span class="c">script that remembers your choice in localStorage.</span>
+<span class="d">⏺ Edit  index.html</span>
+<span class="p">Do you want to make this edit to index.html? (y/n)</span>
+<span class="u">y</span>
+<span class="g">✔ Edit applied — index.html</span>
+<span class="c">Done. Want me to also match the visitor's system theme on first visit?</span></pre>
+  </div>
+
+  <h3>A few beginner-friendly things to try first</h3>
+  <div class="steps">
+    <div class="steprow">
+      <div class="n">1</div>
+      <div><div class="b">"What does this project do?"</div><p>A pure read — Claude explores the files and explains the structure back to you. Zero risk, no edits.</p></div>
+    </div>
+    <div class="steprow">
+      <div class="n">2</div>
+      <div><div class="b">"Add a hello world function to the main file"</div><p>A small, low-stakes first edit — walks you through the find → propose → approve → apply loop exactly once.</p></div>
+    </div>
+    <div class="steprow">
+      <div class="n">3</div>
+      <div><div class="b">"There's a bug where users can submit empty forms — fix it"</div><p>A realistic debugging task: Claude locates the relevant code, explains the issue, and proposes a fix.</p></div>
+    </div>
+    <div class="steprow">
+      <div class="n">4</div>
+      <div><div class="b">"Commit my changes with a descriptive message"</div><p>Shows Claude Code can run shell/git commands too, not just edit files — still gated by a permission prompt.</p></div>
+    </div>
+  </div>
+  <ul class="blist sm">
+    <li><strong>Where to find it:</strong> terminal (<code>curl -fsSL https://claude.ai/install.sh | bash</code>), VS Code and JetBrains extensions, claude.ai/code, or the "Code" tab inside the desktop app.</li>
+    <li><strong>Cost:</strong> included in Pro and Max plans, Team/Enterprise seats, or pay-per-use via the Claude Console (API).</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">07</span>Where "Projects" fit</h2>
+  <p>Projects are a separate feature from Cowork and worth not confusing with it: a Project is a self-contained workspace with its own chat history, uploaded files, and custom instructions.</p>
+  <ul class="blist">
+    <li><strong>Chat Projects</strong> — available in Claude chat (web, desktop, mobile), free tier included (capped at 5). Good for "everything about this one topic in one place."</li>
+    <li><strong>Cowork Projects</strong> — a separate, newer concept: groups related agentic tasks with their own files, instructions, and memory.</li>
+    <li>Don't assume the two overlap — uploading something to a chat Project doesn't make it visible to a Cowork task, or the other way around.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">08</span>The short version</h2>
+  <ul class="blist">
+    <li><strong>Just talking, no files</strong> → Claude chat, browser or desktop app.</li>
+    <li><strong>Want Claude to touch your files, non-technical work</strong> → Claude Cowork, via the desktop app.</li>
+    <li><strong>Writing or fixing code</strong> → Claude Code, in your terminal or IDE.</li>
+    <li><strong>Keeping one topic's context together</strong> → a Project, in whichever surface you're using.</li>
+  </ul>
+  <p>Next: what all of this actually costs, and what those usage limits mean in practice.</p>
+</div></section>
+
+<section><div class="wrap">
+  <nav class="chapnav">
+    <a class="prev" href="01-landscape.html"><span class="dir">← Previous</span><span class="t">The AI landscape</span></a>
+    <a class="next" href="03-plans-limits.html"><span class="dir">Next →</span><span class="t">Plans, limits &amp; billing</span></a>
+  </nav>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p><strong>Sources (accessed July 2026):</strong> <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork" target="_blank" rel="noopener">Get started with Claude Cowork</a>, <a href="https://www.anthropic.com/product/claude-cowork" target="_blank" rel="noopener">Claude Cowork product page</a>, <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code product page</a>, <a href="https://support.claude.com/en/articles/10065433-install-claude-desktop" target="_blank" rel="noopener">Install Claude Desktop</a>, <a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">What are Projects?</a>, <a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">Claude Code quickstart</a>, <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">Claude Code permission modes</a>. Prices, plans, and limits change — check the live pages for current details.</p>
+</div></footer>
+</body>
+</html>

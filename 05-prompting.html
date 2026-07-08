@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talking to Claude well — Claude, Zero to Expert</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Claude&nbsp;·&nbsp;<b>Zero to Expert</b></a>
+    <div class="topbar-right">
+      <span class="crumb">Chapter 5 of 8</span>
+      <button class="toggle" id="themeBtn" aria-label="Toggle light/dark theme">
+        <svg id="tIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        <span id="tLabel">Light</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="chaphead">
+  <div class="wrap"><div class="bignum">05</div>
+    <div class="kicker">Chapter 5</div>
+    <h1>Talking to Claude well</h1>
+    <p class="sub">How to ask so you get great answers — and how to trust what you get.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2><span class="num">01</span>The techniques that actually work</h2>
+  <p>Anthropic writes prompting guidance for developers, but almost all of it translates directly to everyday chat. None of this is a trick — it's the same thing that makes a request to a smart new colleague land well: be clear, give context, and say what "good" looks like.</p>
+  <div class="steps">
+    <div class="steprow"><div class="n">1</div><div><div class="b">Be clear and direct</div><p>Vague prompts force Claude to guess — and guesses are where mistakes creep in. Give it what a new employee would need: the goal, the context, any constraints.</p></div></div>
+    <div class="steprow"><div class="n">2</div><div><div class="b">Give context and state the goal</div><p>Explaining <em>why</em> you want something — not just what — helps Claude make better calls on anything ambiguous.</p></div></div>
+    <div class="steprow"><div class="n">3</div><div><div class="b">Show examples</div><p>If you want a particular tone or format, paste 2–3 short samples and say "match this." Anthropic's own guidance: 3–5 varied examples is the sweet spot for steering output.</p></div></div>
+    <div class="steprow"><div class="n">4</div><div><div class="b">Ask for step-by-step thinking</div><p>For research, analysis, or any multi-part decision, add "think through this step by step before your final answer." It reduces errors and produces more coherent output.</p></div></div>
+    <div class="steprow"><div class="n">5</div><div><div class="b">Assign a role or audience</div><p>"Act as an experienced contract lawyer reviewing this for a small business owner" focuses tone and expertise. Naming who the output is <em>for</em> is the flip side of the same trick.</p></div></div>
+    <div class="steprow"><div class="n">6</div><div><div class="b">Specify format and length</div><p>Bullet list, table, email, three paragraphs, under 200 words — say the shape you want, or you'll get a wall of text when you wanted a short list (or vice versa).</p></div></div>
+    <div class="steprow"><div class="n">7</div><div><div class="b">Break big tasks into steps</div><p>Instead of one mega-prompt ("plan my entire job search"), run it as a short sequence — list the phases, then detail phase one, then draft based on that. Each answer feeds the next prompt.</p></div></div>
+    <div class="steprow"><div class="n">8</div><div><div class="b">Iterate — your first prompt doesn't have to be perfect</div><p>Tell Claude what's wrong with a draft answer — "shorter," "less formal," "add sources" — and it adjusts. Prompting is a back-and-forth, not a one-shot exam.</p></div></div>
+    <div class="steprow"><div class="n">9</div><div><div class="b">Put long material first, your question last</div><p>If you're pasting an article, notes, or several documents before asking something, paste the material first and ask your actual question at the very end.</p></div></div>
+  </div>
+  <div class="callout verify">
+    <span class="k">Why the order matters</span>
+    <p>This last one isn't a style preference — Anthropic's own long-context guidance found that placing the query <strong>after</strong> long reference material, rather than before it, can improve response quality by up to 30% in testing, especially with several documents at once.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">02</span>Before and after</h2>
+  <p>Same request, two ways to ask it. Neither takes much longer to type — the difference is what you put in.</p>
+  <div class="compare">
+    <div class="col">
+      <span class="ct">Bland prompt</span>
+      <h4>"Write an email to my landlord about the leak."</h4>
+      <ul>
+        <li>No context on how bad the leak is or how long it's been going on</li>
+        <li>No goal — is this a heads-up, or does something need to happen this week?</li>
+        <li>No tone guidance, no length, no next step</li>
+        <li>Claude has to guess at all of it — and guesses are where mistakes creep in</li>
+      </ul>
+    </div>
+    <div class="col you">
+      <span class="ct">Strong prompt</span>
+      <h4>Same email, with context, goal, tone, and format specified</h4>
+      <ul>
+        <li>"Write a short, polite email to my landlord (about 100 words)"</li>
+        <li>Context: "leak under the kitchen sink, gotten worse over the past week, worried about mold"</li>
+        <li>Goal: "get a repair scheduled this week"</li>
+        <li>Tone: "firm but friendly — we've had a good relationship for 3 years"</li>
+        <li>Close: "end with two specific times I'm available: Tuesday after 5pm or Saturday morning"</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted">Same idea works for research ("act as an unbiased advisor, walk through your reasoning, keep it under 300 words with a 3-bullet summary") or planning (paste your notes first, then ask your actual question last).</p>
+  <div class="pullquote">
+    <p>A good prompt is just clear delegation — the same information a capable colleague would need to get it right the first time.</p>
+  </div>
+</div></section>
+
+<div class="rule"><i></i></div>
+
+<section class="band"><div class="wrap">
+  <h2><span class="num">03</span>Trust &amp; judgment</h2>
+  <p>Asking well gets you a better answer. This part is about knowing how much to trust the answer you get — and what to do when it matters.</p>
+
+  <h3><span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg></span>Hallucinations — confident, not always correct</h3>
+  <p>Anthropic's own support pages are direct about this: in trying to be helpful, Claude can occasionally produce answers that are incorrect or misleading — known as "hallucinating." It can also happen when Claude is confused by more recent events it wasn't trained on, or — in agentic use — when it mistakenly claims to have done something (like sending an email) that it didn't actually do.</p>
+  <ul class="blist">
+    <li><strong>Give Claude permission to say "I don't know."</strong> Anthropic's own guidance: explicitly inviting Claude to admit uncertainty can drastically reduce false information.</li>
+    <li><strong>Ask for sources, and check them.</strong> For anything Claude looked up, ask it to show the source — then actually look at the original page rather than trusting the summary alone.</li>
+    <li><strong>Ask Claude to double-check itself.</strong> "Can you verify that and show me where it came from?" is a simple, effective habit.</li>
+    <li><strong>For anything high-stakes</strong> — medical, legal, financial, or anywhere being wrong is costly — verify independently. That's Anthropic's own bar, not extra caution on our part.</li>
+  </ul>
+
+  <h3><span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></span>Knowledge cutoff — and how to get around it</h3>
+  <p>Every Claude model's built-in knowledge has a horizon: a date after which it simply hasn't "read" anything. Ask about something more recent than that, and it may not have accurate information — or any information at all.</p>
+  <table class="tbl">
+    <thead><tr><th>Model</th><th>Knowledge cutoff</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Claude Sonnet 5</strong></td><td>January 2026</td></tr>
+      <tr><td><strong>Claude Fable 5</strong></td><td>January 2026</td></tr>
+      <tr><td><strong>Claude Opus 4.8</strong></td><td>January 2026</td></tr>
+      <tr><td><strong>Claude Opus 4.7</strong></td><td>January 2026</td></tr>
+      <tr><td><strong>Claude Sonnet 4.6</strong></td><td class="accent">August 2025</td></tr>
+      <tr><td><strong>Claude Opus 4.6</strong></td><td class="accent">August 2025</td></tr>
+      <tr><td><strong>Claude Haiku 4.5</strong></td><td class="accent">July 2025</td></tr>
+    </tbody>
+  </table>
+  <div class="callout verify">
+    <span class="k">As of July 2026 — this table moves</span>
+    <p>Anthropic updates its cutoff-dates page as new models ship — it was last changed within the week this course was written. Treat the table above as a snapshot, not a permanent fact, and check the live page if it matters.</p>
+  </div>
+  <p><strong>The fix is web search.</strong> For current events, prices, scores, or anything time-sensitive, turn on web search in Claude chat (or just ask Claude to search) rather than relying on what it learned during training. Claude will cite what it finds — review those sources the same way you'd review any cited claim.</p>
+
+  <div class="callout">
+    <span class="k"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Key trust rule</span>
+    <p>Don't treat Claude as a singular source of truth. It's a very capable first draft — for anything high-stakes, or anything time-sensitive, verify before you act on it.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">04</span>Privacy — what happens to what you type</h2>
+  <div class="triple">
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></span>
+      <h4>Training</h4>
+      <div class="role">opt-in, not automatic</div>
+      <p>Claude only trains on your chats if you turn on <strong>Settings → Privacy → "Help Improve Claude."</strong> It's off unless you switch it on — content from connectors (Gmail, Drive, MCP servers) is excluded from training even then, unless you've directly pasted it into the chat.</p>
+    </div>
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.8 21.8 0 0 1 5.06-6.06M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg></span>
+      <h4>Incognito chats</h4>
+      <div class="role">not trained, not saved to history</div>
+      <p>Available on every plan. An incognito chat isn't used for training and doesn't show up in your chat history or memory — but it's still retained for 30 days by default behind the scenes, and it can't be reopened once closed.</p>
+    </div>
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 5v2M12 17v2M5 12h2M17 12h2M7.05 7.05l1.41 1.41M15.54 15.54l1.41 1.41M7.05 16.95l1.41-1.41M15.54 8.46l1.41-1.41"/></svg></span>
+      <h4>Your memory</h4>
+      <div class="role">viewable and editable</div>
+      <p>Claude's memory summarizes past chats to carry context forward. You can see and edit exactly what it remembers at <strong>Settings → Capabilities → "View and edit memory."</strong> Incognito chats never feed it.</p>
+    </div>
+  </div>
+  <p class="muted">One more worth knowing: if you tap thumbs up/down on a response, Anthropic stores that full conversation (de-linked from your account) for up to 5 years for research and model improvement, regardless of your other settings.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">05</span>When Claude says no</h2>
+  <p>Occasionally Claude will decline a request — usually something that could cause real harm or breaks Anthropic's usage policy. This is a deliberate safety design choice, not a malfunction, and it's rare to run into during normal, everyday use. If a refusal seems like a misread of your intent, rephrasing with more context (what you're actually trying to accomplish, and why) usually resolves it.</p>
+  <div class="callout">
+    <span class="k">Next</span>
+    <p>Asking well and knowing what to trust gets you good individual answers. Next: the habits — clean conversations, voice, sub-agents — that make Claude genuinely fast to work with over time.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <nav class="chapnav">
+    <a class="prev" href="04-models.html"><span class="dir">← Previous</span><span class="t">The four models</span></a>
+    <a class="next" href="06-working-well.html"><span class="dir">Next →</span><span class="t">Working well</span></a>
+  </nav>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p><strong>Sources (accessed July 2026):</strong> <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">platform.claude.com/docs — Prompt engineering overview</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">platform.claude.com/docs — Prompting best practices</a>, <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">platform.claude.com/docs — Reduce hallucinations</a>, <a href="https://support.claude.com/en/articles/8525154-claude-is-providing-incorrect-or-misleading-responses-what-s-going-on">support.claude.com — Claude is providing incorrect or misleading responses</a>, <a href="https://support.claude.com/en/articles/8114494-how-up-to-date-is-claude-s-training-data">support.claude.com — How up-to-date is Claude's training data?</a>, <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training">privacy.claude.com — Is my data used for model training?</a>, <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">privacy.claude.com — Model improvement privacy settings</a>, <a href="https://support.claude.com/en/articles/12260368-using-incognito-chats">support.claude.com — Using incognito chats</a>, <a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data">privacy.claude.com — How long do you store my data?</a>, <a href="https://www.anthropic.com/legal/aup">anthropic.com — Usage Policy</a>. Prices, plans, and limits change — check the live pages for current details.</p>
+</div></footer>
+</body>
+</html>

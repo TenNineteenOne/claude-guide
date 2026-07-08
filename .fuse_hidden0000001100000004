@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The four models — Claude, Zero to Expert</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+<style>
+.axl{stroke:var(--line-strong);stroke-width:1.5}.grid{stroke:var(--line);stroke-dasharray:3 4}
+.axt{fill:var(--ink-faint);font-family:var(--mono);font-size:12px}
+.dot{fill:var(--clay)}.dot.big{fill:var(--clay);stroke:var(--clay-wash);stroke-width:4}
+.lbl{fill:var(--ink);font-family:var(--sans);font-size:13px;font-weight:600}
+.sub2{fill:var(--ink-faint);font-family:var(--mono);font-size:11px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Claude&nbsp;·&nbsp;<b>Zero to Expert</b></a>
+    <div class="topbar-right">
+      <span class="crumb">Chapter 4 of 8</span>
+      <button class="toggle" id="themeBtn" aria-label="Toggle light/dark theme">
+        <svg id="tIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        <span id="tLabel">Light</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="chaphead">
+  <div class="wrap">
+    <div class="kicker">Chapter 4</div>
+    <h1>The four models</h1>
+    <p class="sub">Fable, Opus, Sonnet, Haiku — what each is best at, and how to choose.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2><span class="num">01</span>Four models, one clear order</h2>
+  <p>Claude isn't one model — it's a family of four, and picking the right one for the task in front of you is one of the highest-leverage habits in this whole course. As of July 2026, from most to least capable:</p>
+  <div class="pre">Claude Fable 5   &gt;   Claude Opus 4.8   &gt;   Claude Sonnet 5   &gt;   Claude Haiku 4.5
+(most capable, slowest,                                  (fastest, cheapest,
+ most expensive)                                           simplest tasks)</div>
+  <div class="callout verify">
+    <span class="k">Correcting a common assumption — as of July 2026</span>
+    <p>A lot of people still assume <strong>Opus</strong> is Claude's top model — that used to be true, and it's a reasonable guess if you haven't checked recently. It isn't anymore. <strong>Claude Fable 5</strong> is now Anthropic's most capable widely released model, sitting in a tier above Opus. Model rankings shift with every release, so it's worth a quick check before you assume the "best" model is the one you remember.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">02</span>The four, side by side</h2>
+  <p>Here's what each is built for, what it costs, and how it behaves — as of July 2026.</p>
+  <table class="tbl">
+    <thead>
+      <tr><th>Model</th><th>Best for</th><th>Price per Mtok (in / out)</th><th>Speed</th><th>Context window</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Claude Haiku 4.5</strong></td>
+        <td>Quick, simple, high-volume, real-time tasks</td>
+        <td class="num">$1 / $5</td>
+        <td>Fastest</td>
+        <td class="num">200K tokens</td>
+      </tr>
+      <tr>
+        <td><strong>Claude Sonnet 5</strong></td>
+        <td>Most everyday coding, writing &amp; agentic work</td>
+        <td class="num accent">$2 / $10 → $3 / $15 (Sep 1, 2026)</td>
+        <td>Fast</td>
+        <td class="num">1M tokens</td>
+      </tr>
+      <tr>
+        <td><strong>Claude Opus 4.8</strong></td>
+        <td>Complex agentic coding, enterprise-grade work</td>
+        <td class="num">$5 / $25</td>
+        <td>Moderate</td>
+        <td class="num">1M tokens</td>
+      </tr>
+      <tr>
+        <td><strong>Claude Fable 5</strong></td>
+        <td>The hardest, longest-running reasoning &amp; agent tasks</td>
+        <td class="num">$10 / $50</td>
+        <td>Slower</td>
+        <td class="num">1M tokens</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted">Prices are per million tokens (Mtok), input / output. Sonnet 5's intro price ($2/$10) is confirmed to rise to $3/$15 on September 1, 2026 — mark your calendar if you're budgeting.</p>
+  <div class="callout verify">
+    <span class="k">One nuance worth knowing</span>
+    <p>Context windows above are the API / Claude Code figures. Inside Claude chat on a paid plan, Sonnet 5 still gets the full 1M tokens, but Opus 4.8 is capped at 500K (not 1M) — Fable 5 and Sonnet 5 are the two that reach 1M in chat. Haiku 4.5 is 200K everywhere.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">03</span>Why the heavier models cost more</h2>
+  <div class="chartwrap">
+    <svg viewBox="0 0 720 360" role="img" aria-label="Price versus capability for the four Claude models: Haiku cheapest, then Sonnet, Opus, Fable most capable and most expensive.">
+      <line class="axl" x1="70" y1="315" x2="690" y2="315"/><line class="axl" x1="70" y1="40" x2="70" y2="315"/>
+      <text class="axt" x="78" y="34">capability →</text><text class="axt" x="600" y="338">cost per token →</text>
+      <line class="grid" x1="70" y1="240" x2="690" y2="240"/><line class="grid" x1="70" y1="165" x2="690" y2="165"/><line class="grid" x1="70" y1="90" x2="690" y2="90"/>
+      <circle class="dot" cx="150" cy="285" r="9"/><text class="lbl" x="150" y="270" text-anchor="middle">Haiku 4.5</text><text class="sub2" x="150" y="304" text-anchor="middle">$1 / $5</text>
+      <circle class="dot" cx="320" cy="205" r="9"/><text class="lbl" x="320" y="190" text-anchor="middle">Sonnet 5</text><text class="sub2" x="320" y="224" text-anchor="middle">$2 / $10</text>
+      <circle class="dot" cx="480" cy="135" r="9"/><text class="lbl" x="480" y="120" text-anchor="middle">Opus 4.8</text><text class="sub2" x="480" y="154" text-anchor="middle">$5 / $25</text>
+      <circle class="dot big" cx="620" cy="72" r="11"/><text class="lbl" x="620" y="56" text-anchor="middle">Fable 5</text><text class="sub2" x="620" y="92" text-anchor="middle">$10 / $50</text>
+    </svg>
+    <div class="cap">Prices are per million tokens (input / output), as of July 2026. Sonnet 5's intro pricing rises to $3 / $15 on Sep 1, 2026.</div>
+  </div>
+  <p>There's a second dial beyond which model you pick: how much "effort" (sometimes called extended thinking) you let it spend on a given answer.</p>
+  <ul class="blist">
+    <li><strong>A heavier model, or a higher effort setting, means more tokens spent per task</strong> — more careful reasoning, more tool calls, more thorough answers, but also more cost and more time waiting.</li>
+    <li><strong>Effort is tunable within a model</strong> — low, medium, high (the usual default), up through xhigh and max on the more capable models. Higher effort squeezes more capability out of the same model, at a higher token cost.</li>
+    <li><strong>Anthropic's own guidance: don't reach for maximum by default.</strong> They explicitly warn that the highest "max" effort setting often adds significant cost for only small quality gains, and can even backfire — causing a model to overthink simple, structured tasks.</li>
+    <li><strong>Rule of thumb:</strong> match effort to stakes. A quick lookup doesn't need the same care as a long, high-stakes migration.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">04</span>Which model for your task?</h2>
+  <div class="picker">
+    <p class="q">What are you trying to do? Tap one:</p>
+    <div class="opts">
+      <button class="opt" data-pick="Claude Haiku 4.5" data-why="Fast and cheap — perfect for quick, high-volume, or simple tasks.">Quick everyday questions</button>
+      <button class="opt" data-pick="Claude Sonnet 5" data-why="The balanced default: strong reasoning at a fraction of Opus's cost and latency.">Most real work &amp; writing</button>
+      <button class="opt" data-pick="Claude Opus 4.8" data-why="Reach for Opus when a hard, multi-step coding or reasoning task needs more depth.">Hard coding / deep reasoning</button>
+      <button class="opt" data-pick="Claude Fable 5" data-why="The most capable model — for the very hardest, longest-running agentic work, when cost is worth it.">The hardest, longest tasks</button>
+    </div>
+    <div class="result"><span class="none">Tap a task to see a recommendation.</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">05</span>Practical guidance</h2>
+  <ul class="blist">
+    <li><strong>Default to Sonnet 5</strong> for most day-to-day work — everyday coding, writing, research, multi-step tasks. It's the balanced workhorse, and it's the default model on Free and Pro plans.</li>
+    <li><strong>Drop to Haiku 4.5</strong> when the task is simple, repetitive, high-volume, or latency-sensitive — quick questions, bulk processing, real-time chat-style back-and-forth.</li>
+    <li><strong>Step up to Opus 4.8</strong> for genuinely complex agentic coding or enterprise-grade work — large codebase migrations, high-stakes legal or financial analysis.</li>
+    <li><strong>Reach for Fable 5</strong> only for the hardest, longest-running work, and confirm it's available first — as the most capable, most expensive, slowest model, it's worth it for frontier problems, not routine ones. Its access has been unstable since its June 2026 launch (briefly pulled, then redeployed July 1), so treat availability as something to check on the day, not assume.</li>
+  </ul>
+  <div class="callout">
+    <span class="k">Next</span>
+    <p>Picking the right model is half the battle. The other half is how you actually work with Claude once you've picked one — keeping context clean, using voice, and delegating to sub-agents. That's next.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <nav class="chapnav">
+    <a class="prev" href="03-plans-limits.html"><span class="dir">← Previous</span><span class="t">Plans, limits &amp; billing</span></a>
+    <a class="next" href="05-prompting.html"><span class="dir">Next →</span><span class="t">Talking to Claude well</span></a>
+  </nav>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p><strong>Sources (accessed July 2026):</strong> <a href="https://platform.claude.com/docs/en/about-claude/models/overview">platform.claude.com/docs — Models overview</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing">platform.claude.com/docs — Pricing</a>. Prices, plans, and limits change — check the live pages for current details.</p>
+</div></footer>
+</body>
+</html>

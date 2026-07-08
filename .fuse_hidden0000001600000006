@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Into the Compendium — Claude, Zero to Expert</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Claude&nbsp;·&nbsp;<b>Zero to Expert</b></a>
+    <div class="topbar-right">
+      <span class="crumb">Chapter 8 of 8</span>
+      <button class="toggle" id="themeBtn" aria-label="Toggle light/dark theme">
+        <svg id="tIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        <span id="tLabel">Light</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="chaphead">
+  <div class="wrap">
+    <div class="kicker">Chapter 8</div>
+    <h1>Into the Compendium</h1>
+    <p class="sub">You know how to use Claude. Now give it a memory.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2><span class="num">01</span>The one problem left</h2>
+  <p>Every chapter so far has been about a single conversation — which surface to use, which model, how to keep that one chat sharp. But close the chat, and Claude forgets it entirely. Open a new one tomorrow and you're re-explaining who you are, what your project is, and what you already decided last week. That's not a Claude limitation you fix by picking a better model — it's a gap files can fill.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">02</span>The fix, in brief</h2>
+  <p>The fix is almost boring: plain text files, living in a folder, that Claude reads at the start of every session and writes back to as it learns things. Three kinds of memory, three places they go.</p>
+  <div class="triple">
+    <div class="mcard">
+      <span class="tag">rules</span>
+      <h4>CLAUDE.md</h4>
+      <div class="role">how to behave</div>
+      <p>Standing instructions — "always do X," "never do Y." Read at the start of every session, applied automatically, no reminding required.</p>
+      <span class="ex">e.g. "cite every wiki fact with its source"</span>
+    </div>
+    <div class="mcard">
+      <span class="tag">facts</span>
+      <h4>MEMORY.md</h4>
+      <div class="role">current state</div>
+      <p>The small set of facts worth having on hand every time — active projects, key decisions, things in flight. Short by design.</p>
+      <span class="ex">e.g. "roof project: quote due Friday"</span>
+    </div>
+    <div class="mcard">
+      <span class="tag">knowledge</span>
+      <h4>wiki/</h4>
+      <div class="role">everything else</div>
+      <p>One page per person, vendor, project, or thing worth remembering long-term. Claude greps it on demand instead of reading it all every time.</p>
+      <span class="ex">e.g. wiki/acme-roofing.md</span>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">03</span>Why this is the natural next step</h2>
+  <div class="flow">
+    <div class="step"><span class="lab">Ch 1–4</span><p>Learn which Claude, which surface, which model — the tools.</p></div>
+    <div class="conn">↓</div>
+    <div class="step"><span class="lab">Ch 5</span><p>Learn to run a single conversation well — context, hygiene, sub-agents.</p></div>
+    <div class="conn">↓</div>
+    <div class="step"><span class="lab">Ch 6</span><p>Give Claude memory across conversations — so the good habits compound instead of resetting.</p></div>
+  </div>
+  <p>Everything up to here made you better at using Claude <em>right now</em>. A memory system is what makes that carry forward — the next chat starts already knowing your rules, your facts, and where to look for the rest.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">04</span>What changes</h2>
+  <div class="tiles">
+    <div class="tile no">
+      <span class="mk">✕</span>
+      <div class="ti">Without a memory system</div>
+      <div class="td">Every chat starts blank. You re-explain context, re-paste decisions, and Claude can't tell you what it already knows.</div>
+    </div>
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">With a memory system</div>
+      <div class="td">Claude reads CLAUDE.md and MEMORY.md at the start of every session, greps the wiki when a question needs it, and writes new facts back as it learns them — no re-briefing required.</div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">05</span>Try it</h2>
+  <div class="callout">
+    <span class="k">Next step</span>
+    <p>The full walkthrough — with diagrams, a plain-English explanation of the whole system, and a copy-paste <strong>SETUP-KIT</strong> you can hand straight to Claude so it builds the folder structure for you — lives in <a href="../compendium-onboarding/index.html">the Compendium guide</a>. You bring the questions; Claude does the setup.</p>
+  </div>
+  <p>That's the whole course. Thanks for reading this far — go give Claude something to remember.</p>
+</div></section>
+
+<section><div class="wrap">
+  <nav class="chapnav">
+    <a class="prev" href="07-extending.html"><span class="dir">← Previous</span><span class="t">Extending Claude</span></a>
+    <a class="next" href="../compendium-onboarding/index.html"><span class="dir">Next →</span><span class="t">The Compendium guide</span></a>
+  </nav>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p><strong>Sources (accessed July 2026):</strong> this chapter draws on Flux's own Compendium system design, documented at <a href="../compendium-onboarding/index.html">the Compendium onboarding guide</a>. It bridges from this course into that guide, which does the full walkthrough and setup.</p>
+</div></footer>
+</body>
+</html>

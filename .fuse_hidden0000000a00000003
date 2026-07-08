@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plans, limits &amp; billing — Claude, Zero to Expert</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Claude&nbsp;·&nbsp;<b>Zero to Expert</b></a>
+    <div class="topbar-right">
+      <span class="crumb">Chapter 3 of 8</span>
+      <button class="toggle" id="themeBtn" aria-label="Toggle light/dark theme">
+        <svg id="tIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        <span id="tLabel">Light</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="chaphead">
+  <div class="wrap">
+    <div class="kicker">Chapter 3</div>
+    <h1>Plans, limits &amp; billing</h1>
+    <p class="sub">What you're paying for, what the limits mean, and why a company's bill looks different.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2><span class="num">01</span>Five plans, one ladder</h2>
+  <p>Claude has five plans. Each one unlocks more than the plan below it — more usage, more surfaces, more admin controls. Tap through the tabs below to compare. All prices are <strong>as of July 2026</strong>.</p>
+
+  <div class="tierbox">
+    <div class="tabs">
+      <button class="tab active" data-target="t-free">Free</button>
+      <button class="tab" data-target="t-pro">Pro</button>
+      <button class="tab" data-target="t-max">Max</button>
+      <button class="tab" data-target="t-team">Team</button>
+      <button class="tab" data-target="t-ent">Enterprise</button>
+    </div>
+
+    <div class="panel active" id="t-free">
+      <div class="price">$0</div>
+      <div class="for">Anyone trying Claude for the first time.</div>
+      <ul class="blist sm">
+        <li>Chat on web, iOS, Android, and desktop</li>
+        <li>Generate code, visualize data, write and edit content</li>
+        <li>Web search, memory across conversations, file creation and code execution</li>
+        <li>Connect Slack and Google Workspace (remote MCP connectors)</li>
+        <li>Extended thinking available for complex work</li>
+        <li><strong>Not included:</strong> Claude Code, Claude Cowork, unlimited Projects, Research</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="t-pro">
+      <div class="price">$17<small>/mo billed annually</small></div>
+      <div class="for">$20/mo billed monthly. Everyday productivity for individual power users.</div>
+      <ul class="blist sm">
+        <li><strong>Unlocks vs. Free:</strong> more usage, plus Claude Code, Claude Cowork, Claude Design, and Claude Science</li>
+        <li>Unlimited Projects, to organize chats and documents</li>
+        <li>Access to Research and Claude for Microsoft 365</li>
+        <li>Ability to use more Claude models than Free</li>
+        <li>Still on the 5-hour session limit, plus a weekly cap (see below)</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="t-max">
+      <div class="price">$100<small>/mo (5x)</small></div>
+      <div class="for">Also Max 20x at $200/mo. For people who use Claude daily and don't want to hit session caps.</div>
+      <ul class="blist sm">
+        <li><strong>Unlocks vs. Pro:</strong> 5x or 20x more usage per session, your choice of tier</li>
+        <li>Higher output limits, priority access at high-traffic times</li>
+        <li>Early access to advanced features</li>
+        <li>Monthly billing only — no annual discount confirmed for Max</li>
+        <li>Claude Code and Claude chat draw from the same shared Max allowance</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="t-team">
+      <div class="price">$20<small>/seat/mo annual</small></div>
+      <div class="for">$25/seat/mo monthly (Standard). Premium seats: $100/seat/mo annual, $125 monthly. For teams of roughly 5 to 150.</div>
+      <ul class="blist sm">
+        <li><strong>Unlocks vs. Pro:</strong> central billing and administration, SSO</li>
+        <li>Enterprise search across the organization's Claude activity</li>
+        <li>Admin controls for connectors, enterprise deployment of the desktop app</li>
+        <li>No model training on your content by default</li>
+        <li>Premium seats get 5x the usage of Standard seats; you can mix seat types</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="t-ent">
+      <div class="price">$20<small>/seat + usage</small></div>
+      <div class="for">Usage billed at API rates on top of the seat fee. For large businesses operating at scale.</div>
+      <ul class="blist sm">
+        <li><strong>Unlocks vs. Team:</strong> admin-set spend limits per user or org</li>
+        <li>Role-based access, SCIM, audit logs, Compliance API</li>
+        <li>Custom data retention, network-level access controls, IP allowlisting</li>
+        <li>HIPAA-ready offering; available self-serve or sales-assisted</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout verify">
+    <span class="k">Verify before you decide</span>
+    <p>Exactly which of the four models (Fable, Opus, Sonnet, Haiku) each consumer tier can use isn't reliably readable from the public pricing page — the comparison grid uses icons that don't extract cleanly as text. Check the model picker inside your own claude.ai account (or claude.com/pricing directly) before assuming a specific model is or isn't included on your plan.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">02</span>The 5-hour session window</h2>
+  <p>However much you're paying, usage isn't unlimited. The first limit to know about is short-term: a rolling <strong>5-hour session window</strong>.</p>
+
+  <div class="flow">
+    <div class="step"><span class="lab">Starts</span><p>The clock starts the moment you send your first message in a session — not at a fixed time like midnight.</p></div>
+    <div class="conn">↓</div>
+    <div class="step"><span class="lab">Pooled</span><p>Claude chat, Claude Desktop, and Claude Code all draw from the <strong>same</strong> 5-hour allowance. Heavy use in one surface eats into the others.</p></div>
+    <div class="conn">↓</div>
+    <div class="step"><span class="lab">Resets</span><p>Five hours after that first message, the session limit resets — regardless of how much you used in between.</p></div>
+  </div>
+
+  <ul class="blist">
+    <li><strong>What counts against it:</strong> message length and attached files, how long the conversation has gotten, which model you're using, your extended-thinking/effort setting, and tool use like web search or connectors.</li>
+    <li><strong>Heavier models drain it faster.</strong> Opus and Fable burn through the allowance quicker than Sonnet or Haiku for the same task.</li>
+    <li><strong>Check it live:</strong> Settings → Usage on claude.ai shows a progress bar for your current session and exactly when it resets.</li>
+  </ul>
+
+  <h3>Weekly limits, on top of the session window</h3>
+  <p>Pro and Max also carry a separate, longer-term cap that resets weekly at a fixed time tied to your account (not to when you subscribed).</p>
+
+  <div class="tiles">
+    <div class="tile yes"><span class="mk">1</span><div class="ti">Pro</div><div class="td">One weekly limit, applying across all models.</div></div>
+    <div class="tile yes"><span class="mk">2</span><div class="ti">Max (5x / 20x)</div><div class="td">Two weekly limits: one across all models, plus a second, model-specific one.</div></div>
+    <div class="tile no"><span class="mk">?</span><div class="ti">Free</div><div class="td">No weekly limit is documented for Free — only the 5-hour session window.</div></div>
+  </div>
+
+  <div class="callout verify">
+    <span class="k">Anthropic's own pages disagree here</span>
+    <p>Max's second weekly cap is described two different ways on two current Anthropic support pages: the Max plan article says it applies to "Sonnet models only," while the usage-limit best-practices article says it resets "for Opus only." Both are live pages as of July 2026, and this guide can't resolve the contradiction for you. Don't guess which one applies to you — open <strong>Settings → Usage</strong> in your own account, which shows your actual reset times and which cap is which. Treat that page as ground truth, not either support article.</p>
+  </div>
+
+  <p class="muted" style="font-size:14.5px;">The two caps are independent — you can be nowhere near your weekly limit but still hit the 5-hour session cap, and vice versa. Both have to be satisfied to keep working uninterrupted.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">03</span>What's actually a "token"</h2>
+  <p>Usage limits are ultimately about tokens — the unit Claude reads and writes in. Worth understanding, briefly, before the numbers above mean much.</p>
+
+  <div class="pre">"Claude reads in pieces"
+
+  your message  →  [Claude][ reads][ it][ in][ small][ pieces]
+                     ~3.5 characters ≈ 1 token
+</div>
+
+  <ul class="blist">
+    <li><strong>Roughly 3.5 characters = 1 token.</strong> Common short words are often a single token; longer or rarer words split into more.</li>
+    <li><strong>Both directions count.</strong> Your message (input) and Claude's reply (output) both consume tokens.</li>
+    <li><strong>Every turn re-reads the whole conversation.</strong> A long chat resends its full history each time you send a new message — so usage grows as the conversation grows, not just per message.</li>
+    <li><strong>Big files add up.</strong> Pasting a large document or code file adds many tokens that then stick around for the rest of that conversation.</li>
+    <li><strong>Heavier models burn faster.</strong> The same task costs more tokens on Opus or Fable than on Sonnet, and more on Sonnet than on Haiku.</li>
+  </ul>
+
+  <div class="callout">
+    <span class="k">Practical takeaway</span>
+    <p>Start a new chat for a new topic, don't paste more than you need, and match the model to the task. All three stretch whatever limit you're on.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">04</span>Subscription vs. API — two different bills</h2>
+  <p>Everything above describes the Claude apps you're using in this course. Companies building products on top of Claude usually pay a different way entirely: the API.</p>
+
+  <div class="compare">
+    <div class="col you">
+      <span class="ct">What you're using</span>
+      <h4>Subscription (Pro / Max / Team)</h4>
+      <ul>
+        <li>Flat monthly price, same regardless of how much you use that month</li>
+        <li>Usage governed by the 5-hour and weekly limits above, not a running dollar total</li>
+        <li>Used inside the Claude apps — chat, mobile, desktop, Claude Code, Claude Cowork</li>
+        <li>Predictable cost; good fit for bursty-but-bounded individual or team use</li>
+      </ul>
+    </div>
+    <div class="col">
+      <span class="ct">What companies use</span>
+      <h4>API / Claude Console</h4>
+      <ul>
+        <li>Pay per token, metered separately for input and output, priced differently by model</li>
+        <li>No 5-hour session cap — instead, rate limits (requests/tokens per minute) and optional spend limits</li>
+        <li>Used by developers calling Claude from their own product or backend</li>
+        <li>Bill scales continuously with real usage — a few dollars for a solo developer, billions of tokens for an enterprise</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>Why a company reaches for the API instead of just buying Team seats: they're building an automated product, not chatting interactively; they need to pick a specific model per task for cost or quality; and they may be processing volumes — millions of documents — that a subscription's session limits were never built to accommodate. The API also has cost levers a subscription doesn't, like prompt caching (cheaper repeated context) and a Batch API (roughly half price for work that doesn't need an instant answer). Enterprise plans actually blend both worlds: a Team-style seat fee for governed, admin-controlled access, plus usage billed at API rates on top.</p>
+
+  <div class="callout verify">
+    <span class="k">Verify before you quote a number</span>
+    <p>API prices are model-specific and one of them is scheduled to change mid-course: Sonnet 5 is $2/$10 per million tokens (input/output) through August 31, 2026, then $3/$15 from September 1, 2026 onward. Haiku 4.5 is $1/$5, Opus 4.8 is $5/$25, Fable 5 is $10/$50 — all as of July 2026. Check platform.claude.com/docs/en/about-claude/pricing for the current table.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <nav class="chapnav">
+    <a class="prev" href="02-surfaces.html"><span class="dir">← Previous</span><span class="t">Where you use Claude</span></a>
+    <a class="next" href="04-models.html"><span class="dir">Next →</span><span class="t">The four models</span></a>
+  </nav>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p><strong>Sources (accessed July 2026):</strong> <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">platform.claude.com/docs — pricing</a>, <a href="https://support.claude.com/en/articles/8325606-what-is-the-pro-plan" target="_blank" rel="noopener">support.claude.com — What is the Pro plan?</a>, <a href="https://support.claude.com/en/articles/11049741-what-is-the-max-plan" target="_blank" rel="noopener">support.claude.com — What is the Max plan?</a>, <a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices" target="_blank" rel="noopener">support.claude.com — Usage limit best practices</a>, <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work" target="_blank" rel="noopener">support.claude.com — How do usage and length limits work?</a>. Prices, plans, and limits change — check the live pages for current details.</p>
+</div></footer>
+</body>
+</html>

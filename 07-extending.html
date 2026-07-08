@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Extending Claude — Claude, Zero to Expert</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Claude&nbsp;·&nbsp;<b>Zero to Expert</b></a>
+    <div class="topbar-right">
+      <span class="crumb">Chapter 7 of 8</span>
+      <button class="toggle" id="themeBtn" aria-label="Toggle light/dark theme">
+        <svg id="tIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg>
+        <span id="tLabel">Light</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="chaphead">
+  <div class="wrap"><div class="bignum">07</div>
+    <div class="kicker">Chapter 7</div>
+    <h1>Extending Claude</h1>
+    <p class="sub">The features that turn Claude from a chatbot into a capable assistant.</p>
+  </div>
+</header>
+
+<section><div class="wrap">
+  <h2><span class="num">01</span>Skills, connectors, and artifacts</h2>
+  <p>Plain chat is just the start. Three features let Claude do more: <strong>skills</strong> teach it how to do a specific task well, <strong>connectors</strong> give it access to your other apps, and <strong>artifacts</strong> give it a place to build things you can keep and reuse.</p>
+  <div class="triple">
+    <div class="mcard featured">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 9.5 17 6 13.5 9.5a2.5 2.5 0 1 0 3.5 3.5"/><path d="M3.5 14.5 7 18l3.5-3.5a2.5 2.5 0 1 0-3.5-3.5"/><path d="m14 4 6 6"/><path d="m4 14 6 6"/></svg></span>
+      <span class="tag">SKILLS</span>
+      <h4>How to do a task well</h4>
+      <div class="role">reusable know-how</div>
+      <p>A named routine Claude loads only when it's relevant, so your everyday chat stays lean. Run it by typing <code>/name</code>, or let Claude pick it up automatically when your request matches.</p>
+      <span class="ex">e.g. /session-audit</span>
+    </div>
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span>
+      <span class="tag">CONNECTORS</span>
+      <h4>Access to your tools</h4>
+      <div class="role">plug-ins for apps</div>
+      <p>Gmail, Drive, Slack, Notion, GitHub, Calendar. Claude reads and acts using <em>your</em> own permissions in that app, and asks before doing anything.</p>
+      <span class="ex">e.g. "check my calendar for Thursday"</span>
+    </div>
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 20 6.5 20 17.5 12 22 4 17.5 4 6.5 12 2"/><line x1="12" y1="22" x2="12" y2="12"/><line x1="20" y1="6.5" x2="12" y2="12"/><line x1="4" y1="6.5" x2="12" y2="12"/></svg></span>
+      <span class="tag">ARTIFACTS</span>
+      <h4>A place to build things</h4>
+      <div class="role">side-panel workspace</div>
+      <p>Documents, code, HTML pages, React apps, diagrams — a standalone thing you can view, edit, and keep, separate from the scroll of chat.</p>
+      <span class="ex">e.g. a one-page HTML tracker</span>
+    </div>
+  </div>
+  <div class="pullquote"><p>These three aren't separate products — they're how Claude goes from "answers questions" to "does the work with you."</p></div>
+</div></section>
+
+<div class="rule"><i></i></div>
+
+<section><div class="wrap">
+  <h2><span class="num">02</span>Skills — knowing how, not just knowing</h2>
+  <p>A skill is a small folder of instructions (and sometimes scripts) Claude reads only when your request matches it — a technique called <strong>progressive disclosure</strong>. It keeps skills invisible until they're needed, instead of cluttering every conversation.</p>
+  <div class="steps">
+    <div class="steprow"><div class="n">1</div><div><div class="b">Two ways to trigger one</div><p>Type it by name as a slash command (<code>/session-audit</code>), or just describe what you want — if a skill's description matches, Claude loads and uses it automatically.</p></div></div>
+    <div class="steprow"><div class="n">2</div><div><div class="b">They live in a few places</div><p>Claude Cowork and Claude chat (Customize → Skills, needs "code execution" enabled), Claude Code (files in <code>~/.claude/skills</code>), and inside installable plugins that bundle several skills at once.</p></div></div>
+    <div class="steprow"><div class="n">3</div><div><div class="b">You can build your own</div><p>Anthropic ships a skill-creator that interviews you about the task and writes the skill for you — no manual file-editing required for a simple one.</p></div></div>
+  </div>
+  <div class="callout">
+    <span class="k"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 6v6c0 5 3.8 8.7 9 10 5.2-1.3 9-5 9-10V6l-9-4Z"/></svg> OPEN STANDARD</span>
+    <p>Skills follow an open format published at agentskills.io (as of December 2025) — one built for Claude isn't locked to Claude forever.</p>
+  </div>
+  <p class="sm">This matters more than it sounds: the Compendium system you'll meet next chapter is itself built as a skill — a set of instructions Claude loads to know how to file, recall, and update your personal wiki.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">03</span>Connectors and MCP</h2>
+  <p><strong>MCP (Model Context Protocol)</strong> is Anthropic's open standard for letting Claude plug into outside tools — think of it as a universal adapter. In the product, one of these plug-ins that you turn on is called a <strong>connector</strong>.</p>
+  <div class="tiles">
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">Browse the Connectors Directory</div>
+      <div class="td">Pre-built, Anthropic-reviewed connectors for Gmail, Drive, Slack, Notion, GitHub, Calendar, and more — add one from the "+" menu or Customize → Connectors.</div>
+    </div>
+    <div class="tile yes">
+      <span class="mk">✓</span>
+      <div class="ti">Acts with your permissions, and asks first</div>
+      <div class="td">Claude can only see what you can already see in that app, and it shows a tool-approval prompt before it does anything — you decide what to allow.</div>
+    </div>
+    <div class="tile no">
+      <span class="mk">✕</span>
+      <div class="ti">Custom connectors — beta, routed through the cloud</div>
+      <div class="td">You can point Claude at any MCP server, but this is still labeled beta as of July 2026, and even from Cowork or Desktop the connection runs through Anthropic's cloud, not your local network. Only connect servers you trust.</div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">04</span>Artifacts — a workspace, not just an answer</h2>
+  <p>When you ask for something substantial and self-contained — a webpage, a document, a diagram — Claude often opens it in a separate side panel instead of pasting it into the chat. That's an artifact: something you can keep editing, come back to, and hand to someone else.</p>
+  <ul class="blist">
+    <li><strong>Built for editing.</strong> Ask Claude to revise it, highlight text to edit just that part, or flip between earlier versions.</li>
+    <li><strong>Built for sharing.</strong> Publish an artifact to get a link, or embed it elsewhere — including ones that call Claude's intelligence themselves, like a small calculator or coaching tool.</li>
+    <li><strong>One setting away.</strong> Artifacts need "Code execution and file creation" turned on in Settings → Capabilities. It's available on every plan, Free through Enterprise, once that's on.</li>
+  </ul>
+</div></section>
+
+<div class="rule"><i></i></div>
+
+<section class="band"><div class="wrap">
+  <h2><span class="num">05</span>Files and images</h2>
+  <p>Claude can read documents and images you hand it — PDFs, spreadsheets, screenshots, Word docs. What differs is <em>how</em> it gets them, and how big they can be.</p>
+  <div class="bars">
+    <div class="bar"><span class="bl">File size (chat)</span><span class="bt"><span class="bf" style="width:100%"></span></span><span class="bv">500 MB / file</span></div>
+    <div class="bar"><span class="bl">Files per chat</span><span class="bt"><span class="bf" style="width:40%"></span></span><span class="bv">20 files</span></div>
+    <div class="bar"><span class="bl">Image size</span><span class="bt"><span class="bf" style="width:70%"></span></span><span class="bv">up to 8000×8000 px</span></div>
+  </div>
+  <table class="tbl">
+    <thead><tr><th>PDF length</th><th>What Claude sees</th></tr></thead>
+    <tbody>
+      <tr><td class="accent">Under 100 pages</td><td>Full text <em>and</em> visuals — images, charts, layout</td></tr>
+      <tr><td class="accent">100–1,000 pages</td><td>Text only</td></tr>
+    </tbody>
+  </table>
+  <div class="callout verify">
+    <span class="k">As of July 2026 — verify before relying on it</span>
+    <p>These limits are for a chat upload in Claude chat, per Anthropic's Help Center. Numbers like this shift as features roll out — check the live upload article if a file is right at the edge.</p>
+  </div>
+  <div class="compare">
+    <div class="col">
+      <span class="ct">Claude chat (web)</span>
+      <h4>Upload-only</h4>
+      <ul><li>Claude can't see anything on your computer unless you attach it</li><li>Drag-drop, the "+" button, or paste from clipboard</li></ul>
+    </div>
+    <div class="col you">
+      <span class="ct">Cowork / Claude Code</span>
+      <h4>Local file access</h4>
+      <ul><li>Claude reads and writes files directly in folders you've connected — no manual upload</li><li>Claude Code works straight from your project folder in the terminal</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2><span class="num">06</span>Web search and Research</h2>
+  <div class="triple">
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z"/></svg></span>
+      <span class="tag">WEB SEARCH</span>
+      <h4>Quick, cited lookup</h4>
+      <div class="role">everyday feature</div>
+      <p>Toggle it on from the chat input and Claude can check the current web for anything past its training cutoff, with sources cited in the reply.</p>
+    </div>
+    <div class="mcard featured">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+      <span class="tag">RESEARCH</span>
+      <h4>Multi-source cited report</h4>
+      <div class="role">agentic, deeper mode</div>
+      <p>Claude runs many searches on its own — across the web and your connected apps — and comes back with a synthesized, cited report. Paid plans only, and it uses more of your usage budget than a normal reply.</p>
+    </div>
+  </div>
+  <p class="sm">Rule of thumb: reach for web search for a quick "what's current" answer, and Research when the question genuinely needs digging across several sources.</p>
+</div></section>
+
+<div class="rule"><i></i></div>
+
+<section><div class="wrap">
+  <h2><span class="num">07</span>Projects and memory</h2>
+  <div class="triple">
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 4v0"/></svg></span>
+      <span class="tag">PROJECTS</span>
+      <h4>A shared workspace</h4>
+      <div class="role">files + instructions</div>
+      <p>Upload reference files and set standing instructions once — every chat inside that project reuses both, so you're not re-explaining yourself each time. Free plans get up to 5 projects.</p>
+    </div>
+    <div class="mcard">
+      <span class="ichip"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.5L18 9l-4.1 1.5L12 15l-1.9-4.5L6 9l4.1-1.5L12 3Z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span>
+      <span class="tag">MEMORY</span>
+      <h4>Claude's own recall</h4>
+      <div class="role">automatic, built-in</div>
+      <p>Claude quietly summarizes your chat history roughly every 24 hours and uses that summary in new conversations. View or edit it at Settings → Capabilities → memory. Incognito chats skip it entirely.</p>
+    </div>
+  </div>
+  <div class="callout verify">
+    <span class="k">Hedged — Anthropic's own pages disagree</span>
+    <p>Anthropic's dedicated RAG article says project-knowledge retrieval (RAG) is available on every plan, including Free; a separate projects-overview page still describes it as paid-only. Treat this as an unresolved inconsistency between two official pages rather than a settled fact — worth a quick in-app check if it matters for your plan.</p>
+  </div>
+  <ul class="blist sm">
+    <li><strong>Built-in memory doesn't follow you into Cowork.</strong> Per Anthropic, chat memory doesn't carry into Cowork sessions today — only a Cowork project's own memory does.</li>
+    <li><strong>Incognito chats are never remembered.</strong> They're not saved to history and never feed the memory summary.</li>
+  </ul>
+  <div class="callout">
+    <span class="k"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.5L18 9l-4.1 1.5L12 15l-1.9-4.5L6 9l4.1-1.5L12 3Z"/></svg> Where this is going</span>
+    <p>Native memory is a useful, automatic summary — but it's Anthropic's black box, not yours to read, structure, or edit by hand. The Compendium, next chapter, is what you build when you want that memory to be plain files you fully own.</p>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <nav class="chapnav">
+    <a class="prev" href="06-working-well.html"><span class="dir">← Previous</span><span class="t">Working well</span></a>
+    <a class="next" href="08-compendium.html"><span class="dir">Next →</span><span class="t">Into the Compendium</span></a>
+  </nav>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <p><strong>Sources (accessed July 2026):</strong> <a href="https://support.claude.com/en/articles/12512176-what-are-skills">support.claude.com — What are skills?</a>, <a href="https://claude.com/blog/skills">claude.com — Introducing Agent Skills</a>, <a href="https://code.claude.com/docs/en/skills">code.claude.com — Extend Claude with skills</a>, <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">support.claude.com — Use connectors</a>, <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">support.claude.com — Custom connectors (remote MCP)</a>, <a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">support.claude.com — What are artifacts?</a>, <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">support.claude.com — Upload files to Claude</a>, <a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search">support.claude.com — Enable and use web search</a>, <a href="https://support.claude.com/en/articles/11088861-use-research-on-claude">support.claude.com — Use research on Claude</a>, <a href="https://support.claude.com/en/articles/9517075-what-are-projects">support.claude.com — What are projects?</a>, <a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects">support.claude.com — RAG for projects</a>, <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">support.claude.com — Chat search and memory</a>, <a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">support.claude.com — Get started with Claude Cowork</a>. Prices, plans, and limits change — check the live pages for current details.</p>
+</div></footer>
+</body>
+</html>
