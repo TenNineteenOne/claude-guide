@@ -8,7 +8,7 @@ Compiled 2026-07-07 for the "how to use Claude" beginner guide. Job A mines the 
 
 ### 1. The Compendium onboarding materials are themselves a ready-made teaching corpus
 
-The single richest source is `/Users/flux/Cowork OS/Compendium/compendium-onboarding/The-Compendium-Onboarding.md` (and its rendered twin `index.html`) — Flux already built a beginner-facing explainer for "Claude as a memory system," and it's full of framing, diagrams, and analogies directly reusable (with attribution/adaptation) for a general "how to use Claude" guide:
+The single richest source is `/Users/flux/Cowork/Compendium/compendium-onboarding/The-Compendium-Onboarding.md` (and its rendered twin `index.html`) — Flux already built a beginner-facing explainer for "Claude as a memory system," and it's full of framing, diagrams, and analogies directly reusable (with attribution/adaptation) for a general "how to use Claude" guide:
 
 - **Surface-naming convention already established and battle-tested:** "Claude chat," "Claude Cowork" (desktop app), "Claude Code" (terminal) — precise, no "chat website." This exact convention is also codified as a standing rule in `CLAUDE.md` ("Name Claude's surfaces precisely," established 2026-07-07). Reuse this vocabulary verbatim in the new guide for consistency across Flux's docs.
 - **A crisp "where you'll use it" comparison table** (chat vs. Cowork vs. Code, what each can/can't see) — lines ~34-42 of the onboarding doc.
@@ -35,7 +35,7 @@ From `MEMORY.md` (root Compendium, "Memory" section):
 If the new guide wants a concrete, real-world case study of a file-based memory system (not hypothetical), the entire Compendium is exactly that, and Flux has already distilled it for teaching purposes twice:
 
 - `/Users/flux/Desktop/Work System/llm-wiki-hq-system.md` — the original, more technical "Part 2 is written to your Claude" build manual (workstations, CLAUDE.md/MEMORY.md/wiki/ layering, Ingest/Query/Lint operations, routing map, session-audit skill). Good source for a more advanced/technical appendix.
-- `/Users/flux/Cowork OS/Compendium/compendium-onboarding/The-Compendium-Onboarding.md` — the friendlier, refined retelling with diagrams (see Job A.1 above). Good source for a beginner-level explainer section.
+- `/Users/flux/Cowork/Compendium/compendium-onboarding/The-Compendium-Onboarding.md` — the friendlier, refined retelling with diagrams (see Job A.1 above). Good source for a beginner-level explainer section.
 - The **session-audit skill** (embedded verbatim in the onboarding doc, and codified at `~/.claude/skills/session-audit/SKILL.md` in Flux's real setup) is a strong "first useful skill to try" example for a beginner guide section on skills/slash-commands: it scans a conversation for corrections, preferences, decisions, and new context, proposes exact save locations, and writes nothing without approval. Triggered via `/session-audit` or "audit this session."
 
 ### 4. Voice-extraction pattern (good "make Claude sound like you" example)
@@ -52,12 +52,12 @@ Scattered mentions of Sonnet/Opus/Haiku exist mostly inside the investing-thesis
 
 ### Files referenced (Job A)
 
-- `/Users/flux/Cowork OS/Compendium/CLAUDE.md`
-- `/Users/flux/Cowork OS/Compendium/MEMORY.md`
-- `/Users/flux/Cowork OS/Compendium/compendium-onboarding/The-Compendium-Onboarding.md`
-- `/Users/flux/Cowork OS/Compendium/compendium-onboarding/index.html`
-- `/Users/flux/Cowork OS/Compendium/compendium-onboarding/SETUP-KIT.md` (not opened in full this pass — flagged as containing the verbatim execution-grade build spec; worth a follow-up read if the new guide needs a build-spec companion)
-- `/Users/flux/Cowork OS/Compendium/wiki/cursor-team-plan.md`
+- `/Users/flux/Cowork/Compendium/CLAUDE.md`
+- `/Users/flux/Cowork/Compendium/MEMORY.md`
+- `/Users/flux/Cowork/Compendium/compendium-onboarding/The-Compendium-Onboarding.md`
+- `/Users/flux/Cowork/Compendium/compendium-onboarding/index.html`
+- `/Users/flux/Cowork/Compendium/compendium-onboarding/SETUP-KIT.md` (not opened in full this pass — flagged as containing the verbatim execution-grade build spec; worth a follow-up read if the new guide needs a build-spec companion)
+- `/Users/flux/Cowork/Compendium/wiki/cursor-team-plan.md`
 - `/Users/flux/Desktop/Work System/llm-wiki-hq-system.md`
 - `/Users/flux/Desktop/Work System/SKILL.md`
 

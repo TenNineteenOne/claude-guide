@@ -247,4 +247,4 @@ Ranked by "cheapest to build, most noticeable improvement":
 - [Maintain Stroke Width Across Sizes (SVG vector-effect) — iconvectors.io](https://iconvectors.io/tutorials/keep-svg-stroke-width-constant-non-scaling-stroke.html)
 - [The guide to integrating and styling icon systems — Nucleo](https://blog.nucleoapp.com/the-guide-to-integrating-and-styling-icon-systems-inline-svg-and-icon-components-9ed234419166)
 
-Existing codebase reviewed for baseline: `/Users/flux/Cowork OS/Compendium/claude-guide/styles.css`, `/Users/flux/Cowork OS/Compendium/claude-guide/01-landscape.html`.
+Existing codebase reviewed for baseline: `styles.css`, `01-landscape.html`.
